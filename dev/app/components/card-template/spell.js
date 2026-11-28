@@ -15,6 +15,7 @@ import concurrencyManagerFactory from "/Utils/concurrency-manager.js"
 import useAssetCache, { useAssetCacheDebounced } from "/Utils/use-asset-cache.js"
 import { AutoFitClanText } from "/Components/card-template/unit.js"
 import useLang from "/Utils/use-lang.js"
+import { loadRegionIconDataUri } from "/Components/card-template/region.js"
 
 const cssLoaded = loadCss("/Components/card-template/spell.css")
 
@@ -95,17 +96,16 @@ function SpellComponent(props){
         datauri(regionBoxUrl).then(updateRegionboxUri)
     }, [props.faction && props.faction.length])
 
-    const regionNameUri = useAssetCache(updateRegionNameUri=>{
-        if (!props.faction || !props.faction.length){
-            return
-        }
-        const fetchJob = props.faction.map(regionName=>{
-            const regionIconUrl = `/Assets/region/${regionName}.png`
-            return datauri(regionIconUrl)
-        })
+    const regionNameUri = useAssetCache(updateRegionNameUri => {
+    if (!props.faction || !props.faction.length) {
+        return updateRegionNameUri([])
+    }
+    const fetchJob = props.faction.map(region =>
+        loadRegionIconDataUri(region, globalState.customRegions)
+    )
 
-        Promise.all(fetchJob).then(updateRegionNameUri)
-    }, [props.faction && props.faction.length], [])
+    Promise.all(fetchJob).then(updateRegionNameUri)
+}, [props.faction, globalState.customRegions], [])
 
     const rarityGemUri = useAssetCache(updateRarityGemUriUri=>{
         if (props.rarity && props.rarity !== "gemless" && props.rarity !== "none"){
@@ -356,9 +356,9 @@ function SpellComponent(props){
                                 backgroundImage: regionboxUri ? `url(${regionboxUri})` : "none"
                             }
                         },
-                        regionNameUri.map((dataUri, index)=>div(
+                                                regionNameUri.map((dataUri, index)=>div(
                             {
-                                key: dataUri,
+                                key: `${index}-${dataUri}`,
                                 className: "region-icon region-icon-" + index,
                                 style: {
                                     backgroundImage: dataUri ? `url(${dataUri})` : "none"
