@@ -1,4 +1,14 @@
 import factory, { div } from "/Utils/elements.js"
+import { loadRegionIconDataUri } from "/Components/card-template/region.js"
+
+// Inside componentDidMount():
+
+
+// Inside componentDidUpdate(previousProps, previousState):
+
+
+// Inside render() for region icons (use index in key so identical URIs don't collide):
+
 import { Component, createRef, useRef } from "/cdn/react"
 import { Globals } from "/Views/index.js"
 import KeywordRenderer from "/Components/card-template/keyword-renderer.js"
@@ -117,6 +127,19 @@ export class UnitRendererComponent extends Component {
         this.fetchUrlAsUriAndStoreInState(this.cardFrame, "frameUri")
         this.fetchUrlAsUriAndStoreInState(this.clanFrame, "clanFrameUri")
 
+        if (this.props.faction && this.props.faction.length) {
+    const fetchTask = this.props.faction.map(region =>
+        loadRegionIconDataUri(region, this.context.customRegions)
+    )
+    Promise.all(fetchTask).then(uriArray => {
+        this.setState(state => ({
+            ...state,
+            factionUri: uriArray,
+        }))
+    })
+
+    this.fetchUrlAsUriAndStoreInState(this.getRegionFrameUrl(), "regionFrameUri")
+        }
         if (this.props.rarity){
             this.props.rarity !== "gemless" && this.fetchUrlAsUriAndStoreInState(`/Assets/shared/gem${this.props.rarity}.png`, "rarityUri")
         }
@@ -176,6 +199,27 @@ export class UnitRendererComponent extends Component {
         ;((previousProps.name !== name) || frameLoaded) && fitName()
         ;(shouldScaleEffect || frameLoaded) && scaleText()
 
+        if (previousProps.faction !== this.props.faction) {
+    if (this.props.faction && this.props.faction.length) {
+        const fetchTask = this.props.faction.map(region =>
+            loadRegionIconDataUri(region, this.context.customRegions)
+        )
+        Promise.all(fetchTask).then(uriArray => {
+            this.setState(state => ({
+                ...state,
+                factionUri: uriArray,
+            }))
+        })
+
+        this.fetchUrlAsUriAndStoreInState(this.getRegionFrameUrl(), "regionFrameUri")
+    } else {
+        this.setState(state => ({
+            ...state,
+            factionUri: [],
+            regionFrameUri: undefined,
+        }))
+    }
+        }
         if (previousProps.rarity !== this.props.rarity && this.props.rarity !== "gemless" && this.props.rarity !== "none"){
             this.fetchUrlAsUriAndStoreInState(`/Assets/shared/gem${this.props.rarity}.png`, "rarityUri")
         }
@@ -337,17 +381,17 @@ export class UnitRendererComponent extends Component {
                                         : "none"
                                 }
                             },
+                
+                            
                             this.state.factionUri
-                                ? this.state.factionUri.map(uri=>div(
-                                    {
-                                        key: uri,
-                                        className: "region-icon",
-                                        style: {
-                                            backgroundImage: `url(${uri})`
-                                        }
-                                    },
-                                ))
-                                : null
+    ? this.state.factionUri.map((uri, index) => div({
+        key: `${index}-${uri}`,
+        className: "region-icon",
+        style: {
+            backgroundImage: `url(${uri})`,
+        },
+    }))
+    : null
                             ,
                         )
                         : undefined
