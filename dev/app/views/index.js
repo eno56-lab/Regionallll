@@ -126,6 +126,7 @@ function App (props) {
                 return statePatcherRef.current({view: List})
             }
             refreshCustomKeywords()
+            refreshCustomRegions()
             statePatcherRef.current({view: restoredView})
         }
         window.addEventListener("popstate", popStateListener)
@@ -177,6 +178,8 @@ function App (props) {
                 patchSettings,
                 getAllowBack: ()=>allowBack.current,
                 customKeywords,
+                customRegions,
+                refreshCustomRegions,
                 setAllowBack: (callback)=>{
                     allowBack.current = callback
                 }
