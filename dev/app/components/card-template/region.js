@@ -46,7 +46,7 @@ function RegionComponent(props) {
         datauri(rawIcon).then(updateIconUri)
     }, [rawIcon])
 
-    return SvgWrap(
+        return SvgWrap(
         {
             width: 256,
             height: 256,
@@ -55,7 +55,7 @@ function RegionComponent(props) {
         },
         div(
             {
-                className: "custom-region-preview",
+                className: `custom-region-preview ${iconUri ? "" : "empty card-text-bold"}`,
                 id: props.id,
             },
             iconUri
@@ -65,7 +65,7 @@ function RegionComponent(props) {
                         backgroundImage: `url(${iconUri})`,
                     },
                 })
-                : undefined
+                : (props.name || "")
         )
     )
 }
