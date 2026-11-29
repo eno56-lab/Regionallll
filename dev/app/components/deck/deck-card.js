@@ -86,12 +86,12 @@ function deckCardComponent(props){
         
     }, [props.card, props.count], [undefined, undefined, []])
 
-    const isCustomKeyword = props.card.type === "keyword"
+    const isSingularMode = props.card.type === "keyword" || props.card.type === "region"
 
     const isPocContent = props.card.type === "poc"
 
     const isSingularMode = isCustomKeyword || isPocContent || props.single
-
+    
     return isSingularMode
         ? cardSvg
         : div(
