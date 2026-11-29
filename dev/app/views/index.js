@@ -83,6 +83,14 @@ function App (props) {
     useEffect(()=>{
         refreshCustomKeywords()
     }, [])
+        const [customRegions, updateCustomRegions] = useState([])
+    const refreshCustomRegions = useCallback(()=>{
+        return getCardList({only: "region"}).then(updateCustomRegions)
+    }, [])
+    useEffect(()=>{
+        refreshCustomRegions()
+    }, [])
+    
 
     const patchSettings = useCallback((patchUpdate)=>{
         const newSettingsState = {...globalState.settings, ...patchUpdate}
