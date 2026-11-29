@@ -10,6 +10,9 @@
     "keyword": "Keyword",
     "beta": "(Beta)",
     "i_want_to_edit": "I want to edit...",
+    "region_icon": "Region Icon",
+    "delete_region": "Delete Region",
+    "save_region": "Save Region"
     "edit": "Edit",
     "batch_export": "Batch Card Export",
     "batch_delete": "Batch Card Delete",
