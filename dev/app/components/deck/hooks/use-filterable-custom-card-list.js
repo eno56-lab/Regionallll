@@ -179,11 +179,22 @@ export default function useFilterableCustomCardList(knownCards, configs = {}){
         baseOptions.health && (baseOptions.health = baseOptions.health.filter(value=>typeof value !== "undefined" && value !== null))
         baseOptions.power && (baseOptions.power = baseOptions.power.filter(value=>typeof value !== "undefined" && value !== null))
         baseOptions.mana && (baseOptions.mana = baseOptions.mana.filter(value=>typeof value !== "undefined" && value !== null))
-        const originalTypesList = baseOptions.type
+                const originalTypesList = baseOptions.type
         if (originalTypesList){
             baseOptions.type = baseOptions.type.filter(type=>!type.toLowerCase().includes("champion")) // filter out all champion types so we can replace it with a genaric champion type for easier filtering
             originalTypesList.length !== baseOptions.type.length && baseOptions.type.push("champion") // add a genaric champion type back in if we sliced out something with the above logic
         }
+        const factionsAlreadyAccountedFor = []
+        baseOptions.faction && (baseOptions.faction = baseOptions.faction.filter(region=>{
+            const regionIdentifier = region.id || region
+            if (factionsAlreadyAccountedFor.includes(regionIdentifier)){
+                return false
+            }
+
+            factionsAlreadyAccountedFor.push(regionIdentifier)
+            return true
+        }))
+
         const filteredResultsOptions = getFilterOptionsFromCardsList(displayedCustomCards)
         const keywordsAlreadyAccountedFor = []
         filteredResultsOptions.keywords && (filteredResultsOptions.keywords = filteredResultsOptions.keywords.filter(keyword=>{
