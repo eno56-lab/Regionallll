@@ -72,6 +72,9 @@ function deckStatsCard(props){
                 else if (card.type === "keyword"){
                     return // skip the incriment of cards counter if it's a custom keyword
                 }
+                else if (card.type === "region"){
+                    return
+                }
             }
 
             stats.cards += cardData.count
