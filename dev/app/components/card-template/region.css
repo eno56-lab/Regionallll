@@ -7,6 +7,18 @@
     justify-content: center;
 }
 
+.custom-region-preview.empty {
+    background-color: #252120;
+    border: 3px solid #4a413d;
+    border-radius: 12px;
+    box-sizing: border-box;
+    padding: 16px;
+    text-align: center;
+    color: #f5d061;
+    font-size: 24px;
+    text-transform: uppercase;
+}
+
 .custom-region-preview .region-icon-render {
     width: 80%;
     height: 80%;
