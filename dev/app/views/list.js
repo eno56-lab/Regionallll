@@ -14,6 +14,7 @@ import Champion3 from "/Components/card-template/champion3.js"
 import Follower from "/Components/card-template/follower.js"
 import Landmark from "/Components/card-template/landmark.js"
 import Keyword from "/Components/card-template/keyword.js"
+import Region from "/Components/card-template/region.js"
 import CardEditorFactory from "/Views/card-editor.js"
 import DeckBuilder from "/Views/deck-builder.js"
 import useAssetCache from "/Utils/use-asset-cache.js"
@@ -188,6 +189,21 @@ const types = [
             }
         ),
     },
+        {
+        component: Region,
+        labelKey: "region",
+        editor: CardEditorFactory(
+            Region,
+            {
+                id: "",
+                name: "",
+                fileName: "",
+                type: "region",
+                dataVersion: 2,
+                icons: [],
+            }
+        ),
+    },
     {
         component: deckIcon,
         labelKey: "deck",
@@ -271,6 +287,7 @@ export function typeToComponent(type){
         case "follower": return Follower
         case "spell": return Spell
         case "keyword": return Keyword
+        case "region": return Region
         case "deck": return deckIcon
         case "poc": return pocContent
         default: return
