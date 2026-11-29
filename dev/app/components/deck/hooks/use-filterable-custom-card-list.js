@@ -91,13 +91,18 @@ export default function useFilterableCustomCardList(knownCards, configs = {}){
             }
         },
         faction: {
-            filter: (userSelectedFactions, cardFactions)=>{
-                if (!userSelectedFactions || !userSelectedFactions.length){
-                    return true
-                }
-                return userSelectedFactions.some(userSelectedRegion=>cardFactions.includes(userSelectedRegion))
-            }
-        },
+    filter: (userSelectedFactions, cardFactions) => {
+        if (!userSelectedFactions || !userSelectedFactions.length) {
+            return true
+        }
+        return userSelectedFactions.some(selectedRegion =>
+            (cardFactions || []).some(cardRegion =>
+                cardRegion === selectedRegion ||
+                (typeof cardRegion === "object" && typeof selectedRegion === "object" && cardRegion.id === selectedRegion.id)
+            )
+        )
+    }
+},
         speed: {
             filter: (userSelectedSpeeds, speed)=>{
                 if (!userSelectedSpeeds || !userSelectedSpeeds.length){
