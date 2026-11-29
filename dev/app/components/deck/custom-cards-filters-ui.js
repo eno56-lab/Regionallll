@@ -124,7 +124,7 @@ function customCardsFiltersComponent(props){
                     : undefined
                 ,
 
-                props.filterOptions.faction && props.filterOptions.faction.length
+                                props.filterOptions.faction && props.filterOptions.faction.length
                     ? checkbox({
                         label: translate("region"),
                         value: props.selectedFilters.faction && props.selectedFilters.faction.value || [],
@@ -132,19 +132,25 @@ function customCardsFiltersComponent(props){
                             props.updateSelectedFilter("faction", { value: selected })
                         },
                         options: props.filterOptions.faction,
+                        optionKey: value => value.id || value,
                         renderOption: (faction, isChecked)=>{
-                            if (!faction || faction.toLowerCase() === "none"){
+                            if (!faction || (typeof faction === "string" && faction.toLowerCase() === "none")){
+                                return null
+                            }
+                            const src = typeof faction === "string"
+                                ? `/Assets/region/${faction.toLowerCase()}.png`
+                                : (faction.icon || (faction.icons && faction.icons[0]))
+                            if (!src){
                                 return null
                             }
                             return div(
                                 { className: (isChecked ? "" : "ghost ") + "icon-checkbox flex vhcenter clickable gutter-trbl-.5" },
-                                img({
-                                    src: `/Assets/region/${faction.toLowerCase()}.png`
-                                })
+                                img({ src })
                             )
                         }
                     })
                     : undefined
+
                 ,
 
                 props.filterOptions.rarity && props.filterOptions.rarity.length
