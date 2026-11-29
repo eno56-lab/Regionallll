@@ -16,13 +16,13 @@ export function getResolutionFor(type){
         }
     }
 
-    if (type === "keyword"){
-        return {
-            width: 512,
-            height: 512,
-        }
+	if (type === "keyword" || type === "region"){
+    return {
+        width: 256,
+        height: 256,
     }
-
+	}
+	
     return {
         width: 680,
         height: 1024,
