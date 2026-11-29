@@ -213,7 +213,7 @@ export default function EditorViewFactory(cardRenderer, defaultCardData){
                                         })
                                     }
                                 },
-                                strong(translate("delete_card"))
+                                strong(translate(card.type === "region" ? "delete_region" : "delete_card"))
                             )
                         ),
                         div(
@@ -226,20 +226,24 @@ export default function EditorViewFactory(cardRenderer, defaultCardData){
                                             return
                                         }
                                         setisSaving(true)
-                                        function doneSaving(){
+                                                                                function doneSaving(){
                                             setCanSave(false)
                                             setisSaving(false)
+                                            if (card.type === "region" && globalState.refreshCustomRegions){
+                                                globalState.refreshCustomRegions()
+                                            }
                                         }
                                         if (card.id){
                                             return saveCard(card.id, card).then(doneSaving, doneSaving)
                                         }
                                         const newId = Date.now().toString()
-                                        saveCard(newId, card).then(doneSaving, doneSaving)
+                                        saveCard(newId, { ...card, id: newId }).then(doneSaving, doneSaving)
                                         cardDataUpdaters.id(newId)
                                     },
                                     [(canSave || !setisSaving ? "data-foo" : "disabled")]: true
                                 },
-                                strong(translate("save_card"))
+                                strong(translate(card.type === "region" ? "save_region" : "save_card"))
+
                             )
                         ),
                         div(
@@ -308,16 +312,19 @@ export default function EditorViewFactory(cardRenderer, defaultCardData){
                     )
                     : undefined
                 ,
-                keyExists("icons", defaultCardData)
+                                keyExists("icons", defaultCardData)
                     ? div(
                         {className: "flex hcenter gutter-b-2"},
                         EditIcon({
                             value: card.icons,
                             updateValue: cardDataUpdaters.icons,
+                            single: card.type === "region",
+                            label: card.type === "region" ? translate("region_icon") : undefined,
                         })
                     )
                     : undefined
                 ,
+
                 keyExists("largerIcon", defaultCardData)
                     ? div(
                         {className: "gutter-b-2"},
