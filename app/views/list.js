@@ -13,7 +13,7 @@ import Champion3 from "/Components/card-template/champion3.js";
 import Follower from "/Components/card-template/follower.js";
 import Landmark from "/Components/card-template/landmark.js";
 import Keyword from "/Components/card-template/keyword.js";
-import Region from "/Components/card-template/region.js";
+import Region,{getRegionIconUrl} from "/Components/card-template/region.js";
 import CardEditor from "/Views/card-editor.js";
 import useAssetCache from "/Utils/use-asset-cache.js";
 import DeckIcon from "/Components/deck/deck-icon.js";
@@ -116,9 +116,16 @@ export default el(function ListView(){
     const Component = typeToComponent(card.type);
     if(!Component) return null;
     if(search && card.name && !card.name.toLowerCase().includes(search)) return null;
+    let displayCard = card;
+    if(card.type === "region" && !getRegionIconUrl(card)){
+      const borrowed = includeDeck
+        .flatMap(other=>Array.isArray(other.faction) ? other.faction : [])
+        .find(entry=>entry && typeof entry === "object" && entry.id === card.id && entry.icon);
+      if(borrowed) displayCard = {...card,icon:borrowed.icon};
+    }
     let preview;
     try{
-      preview = Component(card);
+      preview = Component(displayCard);
     }catch(err){
       preview = Component({name:t("error_loading_card",{cardName:card.name})});
     }
