@@ -6,6 +6,8 @@ import useAssetCache from "/Utils/use-asset-cache.js";
 
 const cssLoaded = loadCss("/Components/card-template/region.css");
 
+export const DEFAULT_REGION_LOGO = "/Assets/region/runeterra.png";
+
 export const REGION_KEYS = [
   "piltoverzaun","noxus","demacia","freljord","ionia","shadowisles","bilgewater",
   "targon","ixtal","bandlecity","void","shurima","runeterra","spiritblossom"
@@ -53,13 +55,12 @@ export function loadRegionIconDataUri(region, list=[]){
 }
 
 export default el(function Region(card){
-  const icon = getRegionIconUrl(card);
-  const direct = icon.startsWith("data:") ? icon : "";
+  const icon = getRegionIconUrl(card) || DEFAULT_REGION_LOGO;
   const loaded = useAssetCache(resolve=>{
     if(!icon) return resolve("");
     if(icon.startsWith("data:")) return resolve(icon);
-    dataUri(icon).then(resolve, ()=>resolve(""));
-  }, [icon], direct);
+    dataUri(icon).then(resolve, ()=>resolve(icon));
+  }, [icon], icon);
   const hasIcon = Boolean(loaded);
   return SvgWrap({width:256,height:256,loading:Boolean(icon && !loaded),isInclusion:card.isInclusion},
     div({className:"custom-region-preview " + (hasIcon ? "" : "empty card-text-bold"), id:card.id},

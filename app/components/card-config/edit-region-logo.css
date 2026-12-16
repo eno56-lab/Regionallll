@@ -1,0 +1,6 @@
+.edit-region-logo{width:100%}
+.edit-region-logo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:.5em;margin-top:.5em}
+.edit-region-logo-item{display:flex;align-items:center;justify-content:center;padding:.45em;border-radius:var(--ui-radius-sm,10px);background:rgba(var(--rgb-dark),.07);border:1px solid var(--ui-border,rgba(127,127,127,.25));cursor:pointer;opacity:.75}
+.edit-region-logo-item img{display:block;width:100%;max-width:44px;height:auto}
+.edit-region-logo-item:hover,.edit-region-logo-item:focus-visible{opacity:1}
+.edit-region-logo-item.selected{border-color:var(--color-primary,#7c6cff);box-shadow:0 0 0 1px var(--color-primary,#7c6cff);opacity:1}
