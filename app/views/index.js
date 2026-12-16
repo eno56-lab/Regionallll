@@ -1,1 +1,133 @@
-import{useState as t,useCallback as e,useEffect as o,useRef as s,createContext as n,createElement as i}from"/cdn/react";import r from"/Utils/elements.js";import c from"/Views/list.js";import{BannerBar as a,SideBar as l}from"/Components/index.js";import{getSettings as p,saveSettings as m,getCardList as u}from"/Utils/service.js";import{scaleFontSize as d}from"/Components/card-template/effect-text.js";import{SUPPORTED_LANGUAGES as g}from"/Utils/use-lang.js";export const Globals=n({lang:"en_us",card:null,translations:{}});export let navigationHistory=[];export default r((function(n){const[r,w]=t({}),[v,h]=t({view:c,defaultBg:!0,settings:{lang:"en_us"}});o((()=>{d.lowSpecsMode=!!v.settings.lowSpecsMode}),[v.settings.lowSpecsMode]);let f={...v};const y=e((t=>{let e={...f,...t};Object.keys(e).forEach((t=>{void 0===e[t]&&delete e[t]})),f=e;Object.keys(e).map((t=>e[t]!==v[t])).reduce(((t,e)=>t||e),!1)&&h(e)}),[v,h]);o((()=>{let t={};const e=(e,o)=>{t={...t,[e]:o},w(t)};g.map((t=>{fetch(`/Assets/lang/${t}.json`).then((t=>t.json())).then(e.bind(null,t))}))}),[w]),o((()=>{p().then((t=>y({settings:t})))}),[]);const[S,j]=t([]),H=e((()=>u({only:"keyword"}).then(j)),[]);o((()=>{H()}),[]);const[b,E]=t([]),x=e((()=>u({only:"region"}).then(E)),[]);o((()=>{x()}),[]);const L=e((t=>{const e={...v.settings,...t};y({settings:e}),m(e)}),[v.settings,y]),M=s();o((()=>{M.current=y}),[y]);const k=s((()=>!0));o((()=>{navigationHistory.push(v.view);const t=function(t){if(!1===k.current())return t.preventDefault(),t.stopPropagation(),void history.pushState({},"");navigationHistory.splice(-1,1);const e=navigationHistory[navigationHistory.length-1];if(!e)return navigationHistory.push(v.view),M.current({view:c});H(),x(),M.current({view:e})};return window.addEventListener("popstate",t),function(){window.removeEventListener("popstate",t)}}),[]);const A=e((t=>{window.scrollTo(0,0),requestAnimationFrame((()=>{M.current({view:t}),history.pushState({},""),navigationHistory.push(t)}))}),[]);return o((()=>{if(!n.root)return;const t=(v.bannerHeight||0)+"px";n.root.style.setProperty("padding-top",t),n.root.style.setProperty("--banner-height",t),!0!==v.settings.lowSpecsMode||document.documentElement.classList.contains("low-spec-mode")?!0!==v.settings.lowSpecsMode&&document.documentElement.classList.contains("low-spec-mode")&&document.documentElement.classList.remove("low-spec-mode"):document.documentElement.classList.add("low-spec-mode")}),[v.bannerHeight,n.root,v.settings.lowSpecsMode]),i(Globals.Provider,{value:{state:v,setState:h,patchState:y,translations:r,setView:A,patchSettings:L,getAllowBack:()=>k.current,customKeywords:S,customRegions:b,refreshCustomRegions:x,setAllowBack:t=>{k.current=t}}},a(),l(),v.view())}));
+import {useState,useCallback,useEffect,useRef,createContext,createElement} from "/cdn/react";
+import el from "/Utils/elements.js";
+import ListView from "/Views/list.js";
+import {BannerBar,SideBar} from "/Components/index.js";
+import {getSettings,saveSettings,getCardList} from "/Utils/service.js";
+import {scaleFontSize} from "/Components/card-template/effect-text.js";
+import {SUPPORTED_LANGUAGES} from "/Utils/use-lang.js";
+
+export const Globals = createContext({lang:"en_us",card:null,translations:{}});
+export let navigationHistory = [];
+
+export default el(function App({root}){
+  const [translations,setTranslations] = useState({});
+  const [state,setState] = useState({view:ListView,defaultBg:true,settings:{lang:"en_us"}});
+  const [menuOpen,setMenuOpen] = useState(false);
+
+  useEffect(()=>{
+    scaleFontSize.lowSpecsMode = !!state.settings.lowSpecsMode;
+  },[state.settings.lowSpecsMode]);
+
+  let nextState = {...state};
+  const patchState = useCallback(patch=>{
+    const merged = {...nextState,...patch};
+    Object.keys(merged).forEach(key=>{if(merged[key] === undefined) delete merged[key];});
+    nextState = merged;
+    const changed = Object.keys(merged).map(key=>merged[key] !== state[key]).reduce((a,b)=>a||b,false);
+    if(changed) setState(merged);
+  },[state,setState]);
+
+  useEffect(()=>{
+    let all = {};
+    SUPPORTED_LANGUAGES.forEach(lang=>{
+      fetch(`/Assets/lang/${lang}.json`)
+        .then(res=>res.json())
+        .then(data=>{all = {...all,[lang]:data}; setTranslations(all);});
+    });
+  },[setTranslations]);
+
+  useEffect(()=>{
+    getSettings().then(settings=>patchState({settings}));
+  },[]);
+
+  const [customKeywords,setCustomKeywords] = useState([]);
+  const refreshCustomKeywords = useCallback(()=>getCardList({only:"keyword"}).then(setCustomKeywords),[]);
+  useEffect(()=>{refreshCustomKeywords();},[]);
+
+  const [customRegions,setCustomRegions] = useState([]);
+  const refreshCustomRegions = useCallback(()=>getCardList({only:"region"}).then(setCustomRegions),[]);
+  useEffect(()=>{refreshCustomRegions();},[]);
+
+  const patchSettings = useCallback(patch=>{
+    const settings = {...state.settings,...patch};
+    patchState({settings});
+    saveSettings(settings);
+  },[state.settings,patchState]);
+
+  const stateRef = useRef();
+  useEffect(()=>{stateRef.current = patchState;},[patchState]);
+
+  const allowBack = useRef(()=>true);
+  useEffect(()=>{
+    navigationHistory.push(state.view);
+    const onPopState = function(event){
+      if(allowBack.current() === false){
+        event.preventDefault();
+        event.stopPropagation();
+        history.pushState({},"");
+        return;
+      }
+      navigationHistory.splice(-1,1);
+      const previous = navigationHistory[navigationHistory.length-1];
+      if(!previous){
+        navigationHistory.push(state.view);
+        stateRef.current({view:ListView});
+        return;
+      }
+      refreshCustomKeywords();
+      refreshCustomRegions();
+      stateRef.current({view:previous});
+    };
+    window.addEventListener("popstate",onPopState);
+    return ()=>window.removeEventListener("popstate",onPopState);
+  },[]);
+
+  const setView = useCallback(view=>{
+    setMenuOpen(false);
+    window.scrollTo(0,0);
+    requestAnimationFrame(()=>{
+      stateRef.current({view});
+      history.pushState({},"");
+      navigationHistory.push(view);
+    });
+  },[]);
+
+  useEffect(()=>{
+    if(!root) return;
+    const height = (state.bannerHeight || 0)+"px";
+    root.style.setProperty("padding-top",height);
+    root.style.setProperty("--banner-height",height);
+    const isLowSpecs = state.settings.lowSpecsMode === true;
+    if(isLowSpecs && !document.documentElement.classList.contains("low-spec-mode")){
+      document.documentElement.classList.add("low-spec-mode");
+    }else if(!isLowSpecs && document.documentElement.classList.contains("low-spec-mode")){
+      document.documentElement.classList.remove("low-spec-mode");
+    }
+  },[state.bannerHeight,root,state.settings.lowSpecsMode]);
+
+  return createElement(Globals.Provider,{
+    value:{
+      state,
+      setState,
+      patchState,
+      translations,
+      setView,
+      patchSettings,
+      getAllowBack:()=>allowBack.current,
+      customKeywords,
+      customRegions,
+      refreshCustomRegions,
+      setAllowBack:value=>{allowBack.current = value;}
+    }
+  },
+    createElement(BannerBar,{
+      onMenuClick:()=>setMenuOpen(open=>!open),
+      menuOpen
+    }),
+    createElement(SideBar,{
+      open:menuOpen,
+      onClose:()=>setMenuOpen(false)
+    }),
+    state.view()
+  );
+});

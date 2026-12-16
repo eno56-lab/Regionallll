@@ -1,1 +1,210 @@
-import e,{div as t,span as a,label as s,a as o,input as l,nav as n,select as r,option as c,fragment as i}from"/Utils/elements.js";import{useCallback as m,useState as d,useRef as p,useContext as u,useEffect as g}from"/cdn/react";import{Globals as b}from"/Views/index.js";import h from"/Utils/load-css.js";import k,{SUPPORTED_LANGUAGES as y}from"/Utils/use-lang.js";import{getBackup as f,saveCard as v}from"/Utils/service.js";import w from"/Views/batch-export.js";import N from"/Utils/use-toggle.js";import{jsonToBlob as C}from"/Components/export.js";import j from"/Views/batch-delete.js";const x=h("/Components/side-bar.css"),S=["oled","dark","light","flash-bomb"],_=["png","webp","jpeg","json","svg"];export default e((function(){const e=k(),a=u(b),h=!0===a.state.settings.lowSpecsMode;g((()=>{document.body.classList.remove(...document.body.classList),document.body.classList.add(a.state.settings.theme)}),[a.state.settings]);const[x,V]=d(!1),L=m((()=>{V(!x)}),[x]),U=p(),A=m((async()=>{const e=await f(),t=JSON.stringify(e);!async function(e,t){if(window.AndroidNativeInterface){const a=await new Promise((t=>{var a=new FileReader;a.readAsDataURL(e),a.onloadend=function(){t(a.result)}})),s=/data:([^;]+);(([^;]+);)*base64,/,[o,l]=s.exec(a),n=JSON.stringify({image:a.substr(o.length),fileName:t});window.AndroidNativeInterface.postMessage(n)}else{var a=document.createElement("a");a.href=URL.createObjectURL(e),a.download=t,a.click()}}(C(t),"card-data.json")}),[]),[O,F,R]=N(!1),J=m((async e=>{R(!0);const t=await new Promise((t=>{let a=new FileReader,s=e.target.files[0];a.addEventListener("load",(()=>{let e=JSON.parse(a.result);t(e)})),s&&a.readAsText(s)})),a=[{key:"savedChampions1",type:"champion1"},{key:"savedChampions2",type:"champion2"},{key:"savedChampions3",type:"champion3"},{key:"savedFollowers",type:"follower"},{key:"savedKeywords",type:"keyword"},{key:"savedLandmarks",type:"landmark"},{key:"savedSpells",type:"spell"}].map((e=>t[e.key]?t[e.key].map((({id:t,cardData:a})=>(a.id=t,a.type=e.type,"gemless"!==a.rarity&&"none"!==a.rarity||(a.rarity=""),a.dataVersion=2,a))):[])).flat(),s=t.cards?t.cards.filter((e=>2===e.dataVersion)):[];[...a,...s].forEach((e=>{Object.prototype.hasOwnProperty.call(e,"clan")&&(Array.isArray(e.clan)||(e.clan?e.clan=[e.clan]:e.clan=[]))}));const o=[...a,...s];for(let e of o)await v(e.id,e);R(!1),document.location.reload()})),M=m((()=>{a.setView(w),V(!1)}),[a.setView]),E=m((()=>{a.setView(j),console.log("batch delete time"),V(!1)}),[a.setView]);return i(t({className:"side-bar-backdrop "+(x?"open":""),onClick:L}),n({className:"side-bar card-text-universe gutter-rl-3 flex column vhcenter "+(x?"open":"")},t({className:"menu-icon flex vhcenter",onClick:L},t({className:`icon clickable ${h?"":"animated"} ${x?"multiply":"menu"}`})),t({className:"menu-contents gutter-tb-2"},s({className:"menu-option clickable gutter-tb"},t(e("theme")),r({value:a.state.settings.theme||"oled",onChange:e=>a.patchSettings({theme:e.target.value}),className:"select-theme gutter-rl-1 gutter-tb-.5"},S.map((t=>c({key:t,value:t},e(t)))))),s({className:"menu-option clickable gutter-tb"},t(e("language")),r({value:a.state.settings.lang||"oled",onChange:e=>a.patchSettings({lang:e.target.value}),className:"select-theme gutter-rl-1 gutter-tb-.5"},y.map((t=>c({key:t,value:t},e(t)))))),s({className:"menu-option clickable gutter-tb"},t(e("export_format")),r({value:a.state.settings.exportFormat||"png",onChange:e=>a.patchSettings({exportFormat:e.target.value}),className:"select-theme gutter-rl-1 gutter-tb-.5"},_.map((t=>c({key:t,value:t},e(t)))))),t({className:"menu-option clickable gutter-tb",onClick:M},e("batch_export")),t({className:"menu-option clickable gutter-tb",onClick:E},e("bulk_delete")),t({className:"menu-option clickable gutter-tb",onClick:A},e("export_save")),s({className:"menu-option clickable gutter-tb"},O?void 0:e("import_save"),O?void 0:l({className:"hide",accept:"application/json",type:"file",onChange:J}),O?t({className:"icon loading"}):void 0),s({className:"menu-option clickable gutter-tb",onClick:()=>{}},t(e("low_specs_mode")),r({value:a.state.settings.lowSpecsMode||0,onChange:e=>a.patchSettings({lowSpecsMode:!!parseInt(e.target.value)}),className:"select-theme gutter-rl-1 gutter-tb-.5"},c({value:1},e("on")),c({value:0},e("off")))),s({className:"menu-option clickable gutter-tb",onClick:()=>U.current.click()},e("report_bug"),o({ref:U,href:"https://github.com/muggy8/lor-card-maker/issues",className:"hide",target:"_blank"})),s({className:"menu-option clickable gutter-tb",onClick:()=>U.current.click()},e("join_discord"),o({ref:U,href:"https://discord.gg/tKScJa6u6m",className:"hide",target:"_blank"})))))}),x);
+import el,{div,span,a,label,input,nav,select,option,fragment,strong,button} from "/Utils/elements.js";
+import {useCallback,useState,useRef,useContext,useEffect} from "/cdn/react";
+import {Globals} from "/Views/index.js";
+import loadCss from "/Utils/load-css.js";
+import useLang,{SUPPORTED_LANGUAGES} from "/Utils/use-lang.js";
+import {getBackup,saveCard} from "/Utils/service.js";
+import BatchExport from "/Views/batch-export.js";
+import useToggle from "/Utils/use-toggle.js";
+import {jsonToBlob} from "/Components/export.js";
+import BatchDelete from "/Views/batch-delete.js";
+
+const cssLoaded = loadCss("/Components/side-bar.css");
+const THEMES = ["oled","dark","light","flash-bomb"];
+const EXPORT_FORMATS = ["png","webp","jpeg","json","svg"];
+const THEME_CLASSES = ["oled","dark","light","flash-bomb"];
+
+function downloadBlob(blob,fileName){
+  if(window.AndroidNativeInterface){
+    const reader = new FileReader();
+    reader.readAsDataURL(blob);
+    reader.onloadend = function(){
+      const match = /data:([^;]+);(([^;]+);)*base64,/.exec(reader.result);
+      const [full,mime] = match;
+      const message = JSON.stringify({image:reader.result.substr(full.length),fileName});
+      window.AndroidNativeInterface.postMessage(message);
+    };
+  }else{
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = fileName;
+    link.click();
+  }
+}
+
+export default el(function SideBar({open,onClose}){
+  const t = useLang();
+  const globals = useContext(Globals);
+  const lowSpecs = globals.state.settings.lowSpecsMode === true;
+  const [importing,setImporting] = useToggle(false);
+  const fileInputRef = useRef();
+  const close = useCallback(()=>{if(onClose) onClose();},[onClose]);
+
+  useEffect(()=>{
+    document.body.classList.remove(...THEME_CLASSES);
+    document.body.classList.add(globals.state.settings.theme || "oled");
+  },[globals.state.settings.theme]);
+
+  useEffect(()=>{
+    if(!open) return;
+    const onKeyDown = e=>{if(e.key === "Escape") close();};
+    window.addEventListener("keydown",onKeyDown);
+    return ()=>window.removeEventListener("keydown",onKeyDown);
+  },[open,close]);
+
+  const exportSave = useCallback(async()=>{
+    const backup = await getBackup();
+    const text = JSON.stringify(backup);
+    downloadBlob(jsonToBlob(text),"card-data.json");
+  },[]);
+
+  const importSave = useCallback(async event=>{
+    setImporting(true);
+    const parsed = await new Promise(resolve=>{
+      const reader = new FileReader();
+      const file = event.target.files[0];
+      reader.addEventListener("load",()=>{
+        let data;
+        try{data = JSON.parse(reader.result);}catch(err){data = {};}
+        resolve(data || {});
+      });
+      if(file) reader.readAsText(file);
+      else resolve({});
+    });
+    const legacyCards = [
+      {key:"savedChampions1",type:"champion1"},
+      {key:"savedChampions2",type:"champion2"},
+      {key:"savedChampions3",type:"champion3"},
+      {key:"savedFollowers",type:"follower"},
+      {key:"savedKeywords",type:"keyword"},
+      {key:"savedLandmarks",type:"landmark"},
+      {key:"savedSpells",type:"spell"}
+    ].map(entry=>{
+      if(!parsed[entry.key]) return [];
+      return parsed[entry.key].map(({id,cardData})=>{
+        cardData.id = id;
+        cardData.type = entry.type;
+        if(cardData.rarity === "gemless" || cardData.rarity === "none") cardData.rarity = "";
+        cardData.dataVersion = 2;
+        return cardData;
+      });
+    }).flat();
+    const cards = parsed.cards ? parsed.cards.filter(card=>card.dataVersion === 2) : [];
+    for(const card of [...legacyCards,...cards]){
+      if(Object.prototype.hasOwnProperty.call(card,"clan") && !Array.isArray(card.clan)){
+        card.clan = card.clan ? [card.clan] : [];
+      }
+    }
+    const allCards = [...legacyCards,...cards];
+    for(const card of allCards){
+      await saveCard(card.id,card);
+    }
+    setImporting(false);
+    document.location.reload();
+  },[setImporting]);
+
+  const openBatchExport = useCallback(()=>{
+    globals.setView(BatchExport);
+    close();
+  },[globals.setView,close]);
+
+  const openBatchDelete = useCallback(()=>{
+    globals.setView(BatchDelete);
+    close();
+  },[globals.setView,close]);
+
+  const patch = globals.patchSettings;
+  const settings = globals.state.settings;
+
+  return fragment(
+    div({
+      className:"side-bar-backdrop "+(open?"open":""),
+      onClick:close,
+      "aria-hidden":"true"
+    }),
+    nav({
+      className:"side-bar "+(open?"open":""),
+      "aria-label":"Menu",
+      "aria-hidden":open?undefined:"true"
+    },
+      div({className:"side-bar-header"},
+        span({className:"side-bar-title"},
+          span({className:"banner-mark","aria-hidden":"true"},"LoR"),
+          t("lor_card_maker")
+        ),
+        button({className:"icon-btn",type:"button",onClick:close,"aria-label":"Close menu"},
+          div({className:"icon multiply"}))
+      ),
+      div({className:"side-bar-body"},
+        div({className:"menu-section"},
+          label({className:"menu-field"},
+            span({className:"menu-field-label"},t("theme")),
+            select({
+              value:settings.theme || "oled",
+              onChange:e=>patch({theme:e.target.value}),
+              className:"select-theme"
+            },THEMES.map(theme=>option({key:theme,value:theme},t(theme))))
+          ),
+          label({className:"menu-field"},
+            span({className:"menu-field-label"},t("language")),
+            select({
+              value:settings.lang || "en_us",
+              onChange:e=>patch({lang:e.target.value}),
+              className:"select-theme"
+            },SUPPORTED_LANGUAGES.map(lang=>option({key:lang,value:lang},t(lang))))
+          ),
+          label({className:"menu-field"},
+            span({className:"menu-field-label"},t("export_format")),
+            select({
+              value:settings.exportFormat || "png",
+              onChange:e=>patch({exportFormat:e.target.value}),
+              className:"select-theme"
+            },EXPORT_FORMATS.map(format=>option({key:format,value:format},t(format))))
+          ),
+          label({className:"menu-field"},
+            span({className:"menu-field-label"},t("low_specs_mode")),
+            select({
+              value:settings.lowSpecsMode ? "1" : "0",
+              onChange:e=>patch({lowSpecsMode:!!parseInt(e.target.value)}),
+              className:"select-theme"
+            },option({value:"1"},t("on")),option({value:"0"},t("off")))
+          )
+        ),
+        div({className:"menu-section"},
+          strong({className:"menu-section-title"},t("custom_cards")),
+          div({className:"menu-list"},
+            button({className:"menu-item",type:"button",onClick:openBatchExport},
+              span({},t("batch_export"))
+            ),
+            button({className:"menu-item danger",type:"button",onClick:openBatchDelete},
+              span({},t("bulk_delete"))
+            )
+          )
+        ),
+        div({className:"menu-section"},
+          div({className:"menu-list"},
+            button({className:"menu-item",type:"button",onClick:exportSave},
+              span({},t("export_save"))
+            ),
+            label({className:"menu-item"},
+              span({},t("import_save")),
+              importing?span({className:"icon loading"}):undefined,
+              input({className:"hide",accept:"application/json",type:"file",onChange:importSave})
+            )
+          )
+        ),
+        div({className:"menu-list"},
+          a({
+            href:"https://github.com/muggy8/lor-card-maker/issues",
+            className:"menu-item",
+            target:"_blank",
+            rel:"noopener noreferrer"
+          },
+            span({},t("report_bug")),
+            span({className:"menu-item-icon icon link","aria-hidden":"true"})
+          )
+        )
+      )
+    )
+  );
+},cssLoaded);

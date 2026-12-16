@@ -1,1 +1,183 @@
-@font-face{font-family:BeaufortforLOLBold;src:url(/Assets/BeaufortforLOL-Bold.otf) format("truetype")}@font-face{font-family:BeaufortforLOLRegular;src:url(/Assets/BeaufortforLOLJa-Regular.ttf) format("opentype")}@font-face{font-family:UniversforRiotGamesRegular;src:url(/Assets/UniversforRiotGames-Regular.otf) format("opentype")}@font-face{font-family:UniversforRiotGamesUltraCondensed;src:url(/Assets/UniversforRiotGames-UltCond.otf) format("opentype")}html,svg{--effect-blue-text:hsl(210, 93%, 63%);--effect-blue-text-outline:hsla(210, 93%, 63%, 0.7);--effect-orange-text:hsl(47, 94%, 67%);--effect-orange-text-outline:hsla(47, 94%, 67%, 0.7);--effect-white-text:#fff;--effect-white-text-outline:#444;--text-outline:var(--effect-white-text-outline)}.textarea,button,input,select,textarea{color:var(--color-text);background-color:var(--color-bg);border-color:var(--color-border)}button,select{border-radius:.2em;background-color:var(--color-light);border-color:var(--color-dark)}.card-text-universe{font-family:UniversforRiotGamesRegular}.card-text-universe-condensed{font-family:UniversforRiotGamesUltraCondensed;letter-spacing:.09em}.card-text-bold{font-family:BeaufortforLOLBold}.card-text{font-family:BeaufortforLOLRegular}.card-text-outline{-webkit-text-stroke-color:var(--text-outline);-webkit-text-stroke-width:.02em;text-stroke-color:var(--text-outline);text-stroke-width:.02em}.card-text-no-outline{-webkit-text-stroke-width:0;text-stroke-width:0}*{box-sizing:border-box}img,svg{max-width:100%;height:auto;font-family:UniversforRiotGamesRegular}.bold{font-weight:700}.caps{text-transform:uppercase}.fixed{position:fixed}.clickable{cursor:pointer}.hide{display:none}.block,label{display:block}.ghost{filter:saturate(.05) contrast(.75)}.invisable{opacity:0}.grow{flex-grow:1}.relative{position:relative}.absolute{position:absolute}.card-render-test{width:50%;margin-left:auto;margin-right:auto}.fitty-wrap{display:inline-block!important;white-space:normal!important}.fitty-nowrap{display:inline-block!important;white-space:nowrap!important}.grow-wrap{display:grid;min-height:7em}.grow-wrap::after{content:attr(data-replicated-value) " ";white-space:pre-wrap;visibility:hidden}.grow-wrap>textarea{resize:none;overflow:hidden}.grow-wrap::after,.grow-wrap>textarea{border:1px solid #000;padding:.5rem;font:inherit;grid-area:1/1/2/2}.text-center{text-align:center}.capitalize{text-transform:capitalize}.accordian{transform-origin:top;transform:scaleY(0);max-height:0;animation-name:slide-up;animation-duration:.5s;animation-iteration-count:1}.accordian.expanded{transform:scaleY(1);transition:transform .5s ease 0s,max-height 0s ease 0s;max-height:initial;animation-name:slide-down;animation-duration:.5s;animation-iteration-count:1}.low-spec-mode .accordian,.low-spec-mode .accordian.expanded{transition:none;animation:none}@keyframes slide-down{0%{max-height:0}1%{transform:scaleY(0);max-height:initial}100%{transform:scaleY(1);max-height:initial}}@keyframes slide-up{0%{transform:scaleY(1);max-height:initial}99%{transform:scaleY(0);max-height:initial}100%{max-height:0}}.error-box{position:fixed;bottom:0;left:0;right:0}.error-box pre.error-body{overflow:auto;background-color:var(--rgb-light)}
+@font-face{font-family:BeaufortforLOLBold;src:url(/Assets/BeaufortforLOL-Bold.otf) format("truetype")}
+@font-face{font-family:BeaufortforLOLRegular;src:url(/Assets/BeaufortforLOLJa-Regular.ttf) format("opentype")}
+@font-face{font-family:UniversforRiotGamesRegular;src:url(/Assets/UniversforRiotGames-Regular.otf) format("opentype")}
+@font-face{font-family:UniversforRiotGamesUltraCondensed;src:url(/Assets/UniversforRiotGames-UltCond.otf) format("opentype")}
+
+html,svg{
+  --effect-blue-text:hsl(210,93%,63%);
+  --effect-blue-text-outline:hsla(210,93%,63%,.7);
+  --effect-orange-text:hsl(47,94%,67%);
+  --effect-orange-text-outline:hsla(47,94%,67%,.7);
+  --effect-white-text:#fff;
+  --effect-white-text-outline:#444;
+  --text-outline:var(--effect-white-text-outline);
+}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+html{background-color:var(--color-bg);scroll-behavior:smooth}
+html.low-spec-mode{scroll-behavior:auto}
+body{
+  --ui-surface:rgba(var(--rgb-dark),.07);
+  --ui-surface-strong:rgba(var(--rgb-dark),.13);
+  --ui-border:rgba(var(--rgb-dark),.18);
+  --ui-border-strong:rgba(var(--rgb-dark),.34);
+  --ui-radius:16px;
+  --ui-radius-sm:10px;
+  --ui-shadow:0 14px 34px rgba(0,0,0,.32);
+  --ui-shadow-sm:0 6px 16px rgba(0,0,0,.22);
+  font-family:UniversforRiotGamesRegular,system-ui,sans-serif;
+  padding:0;
+  margin:0;
+  min-height:100vh;
+  width:100%;
+  position:relative;
+  z-index:-9001;
+  background-color:var(--color-bg);
+  background-image:radial-gradient(1100px 520px at 50% -180px,rgba(var(--rgb-primary),.22),transparent 70%);
+  background-repeat:no-repeat;
+  color:var(--color-text);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--color-link);text-decoration:none}
+a:hover{text-decoration:underline}
+img,svg{max-width:100%;height:auto;font-family:UniversforRiotGamesRegular}
+:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+
+/* ---------- scrollbars ---------- */
+*{scrollbar-width:thin;scrollbar-color:rgba(var(--rgb-dark),.35) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(var(--rgb-dark),.28);border-radius:999px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(var(--rgb-dark),.45);background-clip:padding-box}
+
+/* ---------- forms ---------- */
+.textarea,button,input,select,textarea{color:var(--color-text);font:inherit}
+input,select,textarea{
+  background-color:var(--ui-surface);
+  border:1px solid var(--ui-border);
+  border-radius:var(--ui-radius-sm);
+  padding:.55em .75em;
+  min-height:2.4em;
+  transition:border-color .15s,box-shadow .15s,background-color .15s;
+}
+input:hover,select:hover,textarea:hover{border-color:var(--ui-border-strong)}
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:var(--color-primary);
+  box-shadow:0 0 0 3px rgba(var(--rgb-primary),.25);
+}
+input::placeholder,textarea::placeholder{color:var(--color-dark);opacity:.7}
+select{
+  appearance:none;
+  -webkit-appearance:none;
+  padding-right:2.2em;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23999' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat:no-repeat;
+  background-position:right .75em center;
+  cursor:pointer;
+}
+select option{background-color:var(--color-bg);color:var(--color-text)}
+button,select,.btn{
+  border-radius:var(--ui-radius-sm);
+  border:1px solid var(--ui-border);
+  background-color:var(--ui-surface);
+  cursor:pointer;
+  transition:background-color .15s,border-color .15s,transform .1s,color .15s;
+}
+button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.4em;
+  padding:.55em .95em;
+  line-height:1.2;
+  font-weight:500;
+}
+button:hover,select:hover,.btn:hover{background-color:var(--ui-surface-strong);border-color:var(--ui-border-strong);text-decoration:none}
+button:active,.btn:active{transform:translateY(1px)}
+button:disabled,button[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+button.btn-primary,.btn-primary{
+  background-color:var(--color-primary);
+  border-color:transparent;
+  color:#fff;
+  font-weight:600;
+  box-shadow:0 6px 16px rgba(var(--rgb-primary),.35);
+}
+button.btn-primary:hover,.btn-primary:hover{filter:brightness(1.1);background-color:var(--color-primary);border-color:transparent}
+button.btn-danger,.btn-danger{color:#e5534b;border-color:rgba(229,83,75,.4)}
+button.btn-danger:hover,.btn-danger:hover{background-color:rgba(229,83,75,.16);border-color:rgba(229,83,75,.65)}
+label{font-size:inherit}
+textarea{resize:vertical}
+
+/* ---------- card text helpers ---------- */
+.card-text-universe{font-family:UniversforRiotGamesRegular}
+.card-text-universe-condensed{font-family:UniversforRiotGamesUltraCondensed;letter-spacing:.09em}
+.card-text-bold{font-family:BeaufortforLOLBold}
+.card-text{font-family:BeaufortforLOLRegular}
+.card-text-outline{-webkit-text-stroke-color:var(--text-outline);-webkit-text-stroke-width:.02em;text-stroke-color:var(--text-outline);text-stroke-width:.02em}
+.card-text-no-outline{-webkit-text-stroke-width:0;text-stroke-width:0}
+
+/* ---------- utilities ---------- */
+.bold{font-weight:700}
+.caps{text-transform:uppercase}
+.fixed{position:fixed}
+.clickable{cursor:pointer}
+.hide{display:none}
+.block,label{display:block}
+.ghost{filter:saturate(.05) contrast(.75)}
+.invisable{opacity:0}
+.grow{flex-grow:1}
+.relative{position:relative}
+.absolute{position:absolute}
+.card-render-test{width:50%;margin-left:auto;margin-right:auto}
+.fitty-wrap{display:inline-block!important;white-space:normal!important}
+.fitty-nowrap{display:inline-block!important;white-space:nowrap!important}
+.grow-wrap{display:grid;min-height:7em}
+.grow-wrap::after{content:attr(data-replicated-value) " ";white-space:pre-wrap;visibility:hidden}
+.grow-wrap>textarea{resize:none;overflow:hidden}
+.grow-wrap::after,.grow-wrap>textarea{border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);padding:.5rem;font:inherit;grid-area:1/1/2/2}
+.text-center{text-align:center}
+.capitalize{text-transform:capitalize}
+.accordian{transform-origin:top;transform:scaleY(0);max-height:0;animation-name:slide-up;animation-duration:.5s;animation-iteration-count:1}
+.accordian.expanded{transform:scaleY(1);transition:transform .5s ease 0s,max-height 0s ease 0s;max-height:initial;animation-name:slide-down;animation-duration:.5s;animation-iteration-count:1}
+.low-spec-mode .accordian,.low-spec-mode .accordian.expanded{transition:none;animation:none}
+@keyframes slide-down{0%{max-height:0}1%{transform:scaleY(0);max-height:initial}100%{transform:scaleY(1);max-height:initial}}
+@keyframes slide-up{0%{transform:scaleY(1);max-height:initial}99%{transform:scaleY(0);max-height:initial}100%{max-height:0}}
+
+/* ---------- loading / error ---------- */
+body.error::after,body.error::before,body.loading::after,body.loading::before{display:block;content:" ";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+body.loading::before{width:10vw;height:10vw;top:calc(50% - max(5vw,5vh));left:calc(50% - max(5vw,5vh));transform:initial;border-radius:calc(max(2vw,2vh) + max(5vw,5vh));border-width:max(2vw,2vh);border-color:var(--color-clear);border-top-color:var(--color-primary);border-bottom-color:var(--color-primary);border-style:solid;animation-name:spin;animation-duration:1.5s;animation-timing-function:linear;animation-iteration-count:infinite}
+body.error::before{font-size:3em;text-align:center;content:"😥 \A An Error Occured";text-shadow:2px 2px var(--color-bg);white-space:pre-wrap}
+@keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+.error-box{position:fixed;bottom:0;left:0;right:0}
+.error-box pre.error-body{overflow:auto;background-color:var(--rgb-light)}
+
+/* ---------- shared page helpers ---------- */
+.page{
+  max-width:1120px;
+  margin:0 auto;
+  padding:1.5rem 1rem 4rem;
+}
+.section-heading{
+  display:flex;
+  align-items:baseline;
+  gap:.6rem;
+  margin:1.75rem 0 .9rem;
+}
+.section-heading h2{
+  margin:0;
+  font-family:BeaufortforLOLBold,serif;
+  font-size:1.2rem;
+  font-weight:700;
+  letter-spacing:.01em;
+}
+.section-heading .count{
+  font-size:.75rem;
+  color:var(--color-dark);
+  background:var(--ui-surface);
+  border:1px solid var(--ui-border);
+  border-radius:999px;
+  padding:.1rem .55rem;
+  line-height:1.4;
+}

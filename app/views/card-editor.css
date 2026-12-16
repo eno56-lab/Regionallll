@@ -1,1 +1,66 @@
-#card-editor{max-width:1024px;margin-left:auto;margin-right:auto}#card-editor .card-preview{will-change:padding-bottom;transition:padding-bottom 1s;transition-timing-function:ease-in-out;transition-delay:.5s}.low-spec-mode #card-editor .card-preview{transition:none}#card-editor .preview-content{position:fixed;overflow-y:auto;will-change:width}#card-editor .preview-content svg{max-width:100%;max-height:calc(90vh - var(--banner-height) - 4em);width:auto;height:auto;margin-left:auto;margin-right:auto;display:block;font-family:UniversforRiotGamesRegular}#card-editor .card-configs{z-index:1;position:relative}#card-editor .card-configs::before{display:block;content:" ";top:0;bottom:0;left:0;right:0;position:absolute;z-index:-1;background-color:rgba(var(--rgb-bg),80%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 2em);mask-image:linear-gradient(to bottom,transparent 0,#000 2em)}.low-spec-mode #card-editor .card-configs::before{-webkit-mask-image:none;mask-image:none}#card-editor button,#card-editor input,#card-editor select,#card-editor textarea{font-size:1rem}#card-editor label{font-size:1.25rem}
+#card-editor{
+  max-width:1120px;
+  margin:0 auto;
+  padding:1.5rem 1rem 4rem;
+  align-items:flex-start;
+}
+#card-editor .card-preview{
+  will-change:padding-bottom;
+  transition:padding-bottom 1s;
+  transition-timing-function:ease-in-out;
+  transition-delay:.5s;
+}
+.low-spec-mode #card-editor .card-preview{transition:none}
+#card-editor .preview-content{
+  position:fixed;
+  overflow-y:auto;
+  will-change:width;
+}
+#card-editor .preview-content svg{
+  max-width:100%;
+  max-height:calc(90vh - var(--banner-height) - 4em);
+  width:auto;
+  height:auto;
+  margin-left:auto;
+  margin-right:auto;
+  display:block;
+  font-family:UniversforRiotGamesRegular;
+  filter:drop-shadow(0 14px 30px rgba(0,0,0,.35));
+}
+.low-spec-mode #card-editor .preview-content svg{filter:none}
+#card-editor .preview-content>.flex.hcenter{
+  gap:.5rem;
+  padding-top:.5rem;
+  padding-bottom:1rem;
+}
+#card-editor .preview-content>.flex.hcenter>div{padding-left:0;padding-right:0}
+#card-editor .preview-content>.flex.hcenter button{
+  padding:.7em 1.15em;
+  border-radius:12px;
+  font-size:.95rem;
+}
+#card-editor .card-configs{
+  position:relative;
+  z-index:1;
+  margin-top:1.5rem;
+  margin-bottom:2rem;
+  padding:1.25rem 1.25rem 1.5rem;
+  border-radius:var(--ui-radius);
+  border:1px solid var(--ui-border);
+  background-color:var(--ui-surface);
+  box-shadow:var(--ui-shadow-sm);
+}
+#card-editor .card-configs::before{display:none}
+#card-editor button,#card-editor input,#card-editor select,#card-editor textarea{font-size:.95rem}
+#card-editor label{font-size:.95rem}
+#card-editor .card-configs strong{
+  font-weight:600;
+  font-size:.9rem;
+  letter-spacing:.01em;
+}
+#card-editor .card-configs input[type="color"]{padding:.15rem;min-height:2.5rem;cursor:pointer}
+#card-editor .card-configs .accordian.expanded{margin-top:.5rem}
+@media (max-width:575px){
+  #card-editor{padding:1rem .5rem 3rem}
+  #card-editor .card-configs{margin-top:1rem;padding:1rem}
+}

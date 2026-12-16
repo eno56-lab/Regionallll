@@ -1,1 +1,97 @@
-.banner{top:0;left:0;width:100%;background-color:var(--color-bg);color:var(--color-primary);border-bottom:solid .125rem var(--color-border);z-index:2;font-size:1.25rem}.banner h1{margin:0}.banner .ios-ouf{position:absolute;top:100%;left:0;right:0;color:var(--color-text);border-bottom:solid .125rem var(--color-border)}.banner .ios-ouf::before{position:absolute;display:block;content:" ";left:0;right:0;top:0;bottom:0;background-color:var(--color-bg);opacity:.6;z-index:-1}.banner .ios-ouf .ok-btn{font-size:1.25rem}
+.banner{
+  top:0;
+  left:0;
+  width:100%;
+  background-color:rgba(var(--rgb-white),.82);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+  color:var(--color-text);
+  border-bottom:1px solid var(--ui-border);
+  z-index:2;
+  font-size:1rem;
+}
+.low-spec-mode .banner{-webkit-backdrop-filter:none;backdrop-filter:none;background-color:var(--color-bg)}
+.banner-inner{
+  max-width:1120px;
+  margin:0 auto;
+  height:3.5rem;
+  padding:0 .75rem;
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+}
+.banner .icon-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:2.5rem;
+  height:2.5rem;
+  padding:0;
+  flex-shrink:0;
+  border-radius:12px;
+  background:transparent;
+  border:1px solid transparent;
+  color:var(--color-text);
+  font-size:1.2rem;
+  text-decoration:none;
+}
+.banner .icon-btn:hover{background:var(--ui-surface);border-color:var(--ui-border);color:var(--color-text)}
+.banner .icon-btn *{color:inherit}
+.banner-brand{
+  display:flex;
+  align-items:center;
+  gap:.65rem;
+  flex-grow:1;
+  min-width:0;
+  cursor:pointer;
+  border-radius:12px;
+  padding:.25rem .35rem;
+  margin-left:-.1rem;
+  user-select:none;
+  -webkit-user-select:none;
+  transition:background-color .15s;
+}
+.banner-brand:hover{background:var(--ui-surface)}
+.banner-brand:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.banner-mark{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:2.2rem;
+  height:2.2rem;
+  flex-shrink:0;
+  border-radius:10px;
+  font-family:BeaufortforLOLBold,serif;
+  font-size:.85rem;
+  letter-spacing:.02em;
+  color:#fff;
+  background:linear-gradient(135deg,rgb(var(--rgb-primary)),#3fb6ff);
+  box-shadow:0 4px 14px rgba(var(--rgb-primary),.4);
+}
+.banner-title{
+  margin:0;
+  min-width:0;
+  font-family:BeaufortforLOLBold,serif;
+  font-size:1.3rem;
+  font-weight:700;
+  letter-spacing:.01em;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  color:var(--color-text);
+}
+.banner-github svg{width:1.3rem;height:1.3rem;max-width:none;height:1.3rem;fill:currentColor}
+.banner .ios-ouf{
+  position:absolute;
+  top:100%;
+  left:0;
+  right:0;
+  color:var(--color-text);
+  border-bottom:1px solid var(--ui-border);
+  background-color:rgba(var(--rgb-white),.92);
+}
+.banner .ios-ouf .ok-btn{font-size:1rem}
+@media (max-width:420px){
+  .banner-title{font-size:1.05rem}
+  .banner-mark{width:2rem;height:2rem;font-size:.78rem}
+}

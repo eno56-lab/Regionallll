@@ -1,1 +1,156 @@
-#card-type-list{max-width:1024px;margin-left:auto;margin-right:auto}
+#card-type-list{max-width:1120px;margin-left:auto;margin-right:auto}
+.home-hero{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.5rem}
+.home-hero-title{
+  margin:0;
+  font-family:BeaufortforLOLBold,serif;
+  font-size:clamp(1.6rem,4vw,2.3rem);
+  font-weight:700;
+  line-height:1.15;
+  letter-spacing:.01em;
+}
+.home-search{
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  width:100%;
+  max-width:640px;
+  margin-top:.75rem;
+  padding:.3rem .4rem .3rem .9rem;
+  border-radius:14px;
+  border:1px solid var(--ui-border);
+  background-color:var(--ui-surface);
+  transition:border-color .15s,box-shadow .15s,background-color .15s;
+}
+.home-search:hover{border-color:var(--ui-border-strong)}
+.home-search:focus-within{
+  border-color:var(--color-primary);
+  background-color:var(--ui-surface-strong);
+  box-shadow:0 0 0 3px rgba(var(--rgb-primary),.25);
+}
+.home-search-icon{width:1.15rem;height:1.15rem;flex-shrink:0;color:var(--color-dark)}
+.home-search input.home-search-input{
+  flex:1;
+  min-width:0;
+  border:none;
+  background:transparent;
+  box-shadow:none;
+  padding:.5rem .25rem;
+  min-height:2.2rem;
+  font-size:1rem;
+}
+.home-search input.home-search-input:focus{box-shadow:none;border:none}
+.home-search input.home-search-input::-webkit-search-cancel-button{display:none}
+.home-search-clear{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:2rem;
+  height:2rem;
+  padding:0;
+  flex-shrink:0;
+  border-radius:9px;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--color-dark);
+}
+.home-search-clear:hover{background:var(--ui-surface-strong);border-color:var(--ui-border);color:var(--color-text)}
+.home-section{margin-top:1.5rem}
+.tile-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(148px,1fr));
+  gap:.9rem;
+}
+@media (min-width:700px){
+  .tile-grid{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:1.15rem}
+}
+.tile{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:.55rem;
+  min-width:0;
+  padding:.6rem;
+  border-radius:var(--ui-radius);
+  border:1px solid var(--ui-border);
+  background-color:var(--ui-surface);
+  color:var(--color-text);
+  cursor:pointer;
+  text-align:left;
+  transition:transform .18s ease,border-color .18s ease,background-color .18s ease,box-shadow .18s ease;
+}
+.tile:hover{
+  transform:translateY(-3px);
+  border-color:rgba(var(--rgb-primary),.65);
+  background-color:var(--ui-surface-strong);
+  box-shadow:0 14px 28px rgba(0,0,0,.3);
+}
+.tile:active{transform:translateY(-1px)}
+.tile:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.tile-preview{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  aspect-ratio:5/6;
+  overflow:hidden;
+  border-radius:11px;
+  background:radial-gradient(circle at 50% 30%,rgba(var(--rgb-primary),.16),transparent 72%);
+}
+.tile-preview>svg{
+  width:auto;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));
+}
+.low-spec-mode .tile-preview>svg{filter:none}
+.low-spec-mode .tile{transition:none}
+.low-spec-mode .tile:hover{transform:none;box-shadow:none}
+.tile-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.4rem;
+  min-width:0;
+  padding:0 .15rem .1rem;
+}
+.tile-title{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:.92rem;
+  font-weight:600;
+  line-height:1.25;
+  color:var(--color-text);
+}
+.tile-badge{
+  flex-shrink:0;
+  font-size:.58rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--color-primary);
+  background-color:rgba(var(--rgb-primary),.16);
+  border:1px solid rgba(var(--rgb-primary),.4);
+  border-radius:999px;
+  padding:.12rem .45rem;
+  line-height:1.35;
+}
+.home-empty{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:.4rem;
+  margin-top:2.5rem;
+  padding:3rem 1.5rem;
+  border:1px dashed var(--ui-border-strong);
+  border-radius:var(--ui-radius);
+  background-color:var(--ui-surface);
+  text-align:center;
+  color:var(--color-dark);
+}
+.home-empty-icon{font-size:2rem;opacity:.6}
+.home-empty-title{margin:0;font-family:BeaufortforLOLBold,serif;font-size:1.15rem;color:var(--color-text)}
+.home-empty-hint{margin:0;font-size:.9rem}
